@@ -137,6 +137,7 @@ the password grant is legacy and will be removed once v2 ships PKCE.
 | `AUTH_REFRESH_TTL` | `1209600` | Session/refresh lifetime, seconds (14 days) |
 | `AUTH_SIGNING_KEY_PATH` | unset | PEM private key; generated at startup if unset |
 | `AUTH_MAX_LOGIN_ATTEMPTS` | `5` | Failed logins before lockout |
+| `AUTH_SEED_USERS_PATH` | unset | JSON list of `{sub, email, name, password, roles}` loaded at startup. The only way to create users until v1.2 adds a user DB; keep the file out of git |
 
 ## 10. Testing
 

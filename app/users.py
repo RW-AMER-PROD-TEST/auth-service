@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import json
 import os
 from dataclasses import dataclass, field
 
@@ -32,6 +33,14 @@ class UserStore:
         user = User(sub=sub, email=email.lower(), name=name, password_hash=digest, salt=salt, roles=roles or [])
         self._by_email[user.email] = user
         return user
+
+    def load_file(self, path: str) -> int:
+        """Add users from a JSON list of {sub, email, name, password, roles}."""
+        with open(path, encoding="utf-8-sig") as fh:
+            entries = json.load(fh)
+        for entry in entries:
+            self.add(entry["sub"], entry["email"], entry["name"], entry["password"], entry.get("roles"))
+        return len(entries)
 
     def clear(self) -> None:
         self._by_email.clear()

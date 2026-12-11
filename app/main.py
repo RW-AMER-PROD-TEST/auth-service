@@ -12,6 +12,8 @@ keyring = KeyRing(load_or_generate(settings.signing_key_path))
 issuer = TokenIssuer(settings, keyring)
 sessions = SessionStore(settings.refresh_token_ttl)
 users = UserStore(settings.max_login_attempts)
+if settings.seed_users_path:
+    users.load_file(settings.seed_users_path)
 
 app = FastAPI(title="auth-service")
 
